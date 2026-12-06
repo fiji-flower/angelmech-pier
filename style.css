@@ -59,13 +59,13 @@ h1 em{font-style:italic;color:var(--rose)}
 
 .plan-grid{max-width:1180px;margin:26px auto 0;padding:0 24px 40px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:36px;align-items:start}
 .map-card{
-  position:relative;
+  position:relative;min-width:0;
   margin:0;background:var(--card);border:1px solid var(--line);border-radius:26px;
   padding:18px 18px 14px;box-shadow:0 24px 50px -38px rgba(59,52,46,.55);
 }
 .peek{position:absolute;top:-31px;right:38px;width:58px;height:58px;transform:rotate(-7deg);filter:drop-shadow(0 8px 10px rgba(59,52,46,.14))}
 .peek svg{display:block;width:100%;height:100%}
-.map-scroll{overflow:auto;border-radius:14px}
+.map-scroll{overflow:auto;border-radius:14px;min-width:0}
 .plan{display:block;width:100%;height:auto;min-width:520px}
 figcaption{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;
@@ -170,7 +170,7 @@ h2{margin:0 0 14px;font:600 clamp(30px,3.6vw,40px)/1.1 var(--serif);letter-spaci
 .foot a:hover{color:var(--rose)}
 
 @media (max-width:900px){
-  .plan-grid{grid-template-columns:1fr;gap:26px}
+  .plan-grid{grid-template-columns:minmax(0,1fr);gap:26px}
   .key{position:static}
   .peek{display:none}
   .t-section,.gate{grid-template-columns:1fr;gap:26px}
@@ -180,6 +180,12 @@ h2{margin:0 0 14px;font:600 clamp(30px,3.6vw,40px)/1.1 var(--serif);letter-spaci
 }
 @media (max-width:560px){
   .facts{gap:10px 18px}
+  .facts li{flex-direction:column;gap:2px}
+  .map-card::after{
+    content:"swipe the plan →";position:absolute;right:20px;bottom:44px;
+    padding:4px 8px;border-radius:999px;background:rgba(255,253,248,.88);border:1px solid var(--line);
+    font:500 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--muted);
+  }
   .peek{display:none}
   .map-card{padding:12px 12px 10px;border-radius:20px}
   .num-card{padding:18px}
